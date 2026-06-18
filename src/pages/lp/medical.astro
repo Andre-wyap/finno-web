@@ -1,0 +1,87 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<BaseLayout
+  title="Medical Card Malaysia — Get Up to RM 3 Million Coverage | FINNO."
+  description="Get a free medical card quote from FINNO., authorised Allianz Malaysia agent. Annual limit up to RM 3 million, 100+ panel hospitals, flexible co-payment and deductible plans."
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero__inner fade-up">
+          <p class="overline hero__overline">Allianz Medical Card · Malaysia</p>
+          <h1 class="display hero__title">Medical Insurance Up to RM 3 Million Coverage</h1>
+          <p class="hero__sub">
+            Flexible co-payment and deductible plans. 100+ panel hospitals.
+            Your advocate from day one — especially when claims get complicated.
+          </p>
+          <ul class="feature-list" style="margin-bottom:1.75rem;">
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Annual limit up to RM 3,000,000</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Unlimited lifetime limit</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">No Claim Discount (NCD) up to 20%</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">100+ panel hospitals across Malaysia</span></li>
+          </ul>
+        </div>
+        <div class="fade-up fade-up--delay-2">
+          <LeadForm
+            source="medical-lp"
+            product="medical"
+            ctaText="Get My Free Quote"
+            title="Get My Free Quote"
+            subtitle="Our advisor will call you within 24 hours."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof strip -->
+  <section class="section--dark" style="padding-block:40px;">
+    <div class="container">
+      <div class="stats-strip">
+        <div class="stat-item"><div class="stat-item__number">23</div><div class="stat-item__label">Years Experience</div></div>
+        <div class="stat-item"><div class="stat-item__number">100+</div><div class="stat-item__label">Clients Served</div></div>
+        <div class="stat-item"><div class="stat-item__number">RM 3M</div><div class="stat-item__label">Annual Limit</div></div>
+        <div class="stat-item"><div class="stat-item__number">Allianz</div><div class="stat-item__label">Authorised Agent</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan Types -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Flexible Plans</p>
+        <h2 class="h2">Choose How You Want to Pay</h2>
+      </div>
+      <div class="grid-2" style="max-width:840px;margin-inline:auto;">
+        <a href="/services/co-payment" class="card" style="text-decoration:none;">
+          <div class="card__icon card__icon--teal"><i data-lucide="percent" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Co-payment (15% or 5%)</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Share a small % of each bill. Lower premium + NCD for claim-free years.</p>
+        </a>
+        <a href="/services/deductible" class="card" style="text-decoration:none;">
+          <div class="card__icon card__icon--teal"><i data-lucide="trending-down" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Deductible (RM 5k–30k)</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Pay a fixed amount per hospitalisation. Save up to 60% on your monthly premium.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">Ready to Get Covered?</h2>
+      <p>Free quote, no obligation, no hard selling. Just honest advice from an experienced advisor.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Get My Free Quote</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

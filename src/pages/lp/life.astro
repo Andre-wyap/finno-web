@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<BaseLayout
+  title="Life Insurance Malaysia — Protect Your Family's Future | FINNO."
+  description="Ensure your family is financially protected if you are no longer around. Get a free life insurance quote from FINNO., authorised Allianz Malaysia agent."
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero__inner fade-up">
+          <p class="overline hero__overline">Life Insurance · Malaysia</p>
+          <h1 class="display hero__title">Protect Your Family's Financial Future</h1>
+          <p class="hero__sub">
+            If something happens to you, life insurance ensures your family can
+            continue to live, study, and thrive — without financial stress.
+          </p>
+          <ul class="feature-list" style="margin-bottom:1.75rem;">
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Lump sum or monthly payout to your family</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Covers death and total permanent disability</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Optional riders: CI, medical, waiver of premium</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Allianz Malaysia — A+ rated insurer</span></li>
+          </ul>
+        </div>
+        <div class="fade-up fade-up--delay-2">
+          <LeadForm
+            source="life-lp"
+            product="life"
+            ctaText="Get My Life Insurance Quote"
+            title="Get My Free Quote"
+            subtitle="Our advisor will contact you within 24 hours."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">Talk to a FINNO. Advisor Today</h2>
+      <p>Free consultation. No hard selling. Just honest advice.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Book a Free Consultation</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

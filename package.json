@@ -1,0 +1,19 @@
+{
+  "name": "finno-web",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "FINNO. — Medical insurance agency website",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

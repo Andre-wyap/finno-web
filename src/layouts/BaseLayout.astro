@@ -1,0 +1,145 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  articleMeta?: { datePublished: string; };
+  noIndex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogImage = '/og-default.png',
+  articleMeta,
+  noIndex = false,
+} = Astro.props;
+
+const siteUrl = 'https://finnomalaysia.com';
+const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
+
+const agencySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'InsuranceAgency',
+  name: 'FINNO.',
+  url: siteUrl,
+  description: 'Authorised Allianz Malaysia medical insurance agency with over 23 years of experience helping Malaysians secure the right coverage.',
+  areaServed: { '@type': 'Country', name: 'Malaysia' },
+  telephone: '+601154047463',
+  email: 'andrewyap@finnomalaysia.com',
+  sameAs: ['https://www.facebook.com/finnomalaysia'],
+};
+
+const articleSchema = articleMeta
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: title,
+      description,
+      datePublished: articleMeta.datePublished,
+      author: { '@type': 'Organization', name: 'FINNO.' },
+      publisher: { '@type': 'Organization', name: 'FINNO.', url: siteUrl },
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    {noIndex && <meta name="robots" content="noindex,nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content={articleMeta ? 'article' : 'website'} />
+    <meta property="og:url"         content={canonicalURL} />
+    <meta property="og:title"       content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image"       content={`${siteUrl}${ogImage}`} />
+    <meta property="og:site_name"   content="FINNO." />
+    <meta property="og:locale"      content="en_MY" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image"       content={`${siteUrl}${ogImage}`} />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- JSON-LD: InsuranceAgency (site-wide) -->
+    <script type="application/ld+json" set:html={JSON.stringify(agencySchema)} />
+
+    <!-- JSON-LD: Article (blog posts) -->
+    {articleSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    )}
+
+    <slot name="head" />
+  </head>
+  <body>
+    <Nav />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // @ts-ignore
+        if (typeof lucide !== 'undefined') lucide.createIcons();
+      });
+    </script>
+
+    <!-- Nav scroll shadow -->
+    <script>
+      const nav = document.querySelector('.nav');
+      if (nav) {
+        const toggle = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+        window.addEventListener('scroll', toggle, { passive: true });
+        toggle();
+      }
+    </script>
+
+    <!-- Mobile nav toggle -->
+    <script>
+      const burger = document.querySelector('.nav__burger');
+      const mobileNav = document.querySelector('.nav__mobile');
+      if (burger && mobileNav) {
+        const setOpen = (open: boolean) => {
+          mobileNav.classList.toggle('open', open);
+          document.body.classList.toggle('nav-open', open);
+          document.body.style.overflow = open ? 'hidden' : '';
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+          burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        };
+        burger.addEventListener('click', () => {
+          setOpen(!mobileNav.classList.contains('open'));
+        });
+        // Close the menu when a link is tapped or the viewport grows to desktop
+        mobileNav.querySelectorAll('a').forEach((link) =>
+          link.addEventListener('click', () => setOpen(false))
+        );
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 768) setOpen(false);
+        });
+      }
+    </script>
+  </body>
+</html>

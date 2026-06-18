@@ -1,0 +1,76 @@
+---
+const currentPath = Astro.url.pathname;
+const isActive = (path: string) =>
+  path === '/' ? currentPath === '/' : currentPath.startsWith(path);
+---
+
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav__inner">
+    <!-- Logo -->
+    <a href="/" class="nav__logo" aria-label="FINNO. home">FINNO.</a>
+
+    <!-- Desktop links -->
+    <ul class="nav__links" role="list">
+      <li>
+        <a href="/" class={`nav__link${isActive('/') ? ' nav__link--active' : ''}`}>Home</a>
+      </li>
+      <li class="nav__dropdown">
+        <a href="/services/medical-card" class={`nav__link${isActive('/services') ? ' nav__link--active' : ''}`} style="display:flex;align-items:center;gap:4px;">
+          Services <i data-lucide="chevron-down" style="width:14px;height:14px;"></i>
+        </a>
+        <ul class="nav__dropdown-menu" role="list">
+          <li class="nav__dropdown-item">
+            <a href="/services/medical-card">
+              <i data-lucide="shield" style="width:16px;height:16px;"></i>
+              Medical Card
+            </a>
+          </li>
+          <li class="nav__dropdown-item nav__dropdown-item--sub">
+            <a href="/services/co-payment">Co-payment Plan</a>
+          </li>
+          <li class="nav__dropdown-item nav__dropdown-item--sub">
+            <a href="/services/deductible">Deductible Plan</a>
+          </li>
+          <li class="nav__dropdown-item">
+            <a href="/services/policy-review">
+              <i data-lucide="file-text" style="width:16px;height:16px;"></i>
+              Policy Review
+            </a>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="/blog" class={`nav__link${isActive('/blog') ? ' nav__link--active' : ''}`}>Blog</a>
+      </li>
+      <li>
+        <a href="/contact" class={`nav__link${isActive('/contact') ? ' nav__link--active' : ''}`}>Contact</a>
+      </li>
+    </ul>
+
+    <!-- Desktop CTA -->
+    <div class="nav__actions">
+      <a href="/contact" class="btn btn--teal btn--sm">Get a Free Quote</a>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+        <i data-lucide="menu" class="nav__burger-icon nav__burger-icon--open" style="width:24px;height:24px;"></i>
+        <i data-lucide="x" class="nav__burger-icon nav__burger-icon--close" style="width:24px;height:24px;"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav (kept outside <nav> so its fixed positioning resolves against the
+     viewport — the nav's backdrop-filter would otherwise trap it in the bar) -->
+<div class="nav__mobile" id="mobile-nav" role="menu">
+  <a href="/" class="nav__mobile-link">Home</a>
+  <a href="/services/medical-card" class="nav__mobile-link">Medical Card</a>
+  <div class="nav__mobile-sub">
+    <a href="/services/co-payment">Co-payment Plan</a>
+    <a href="/services/deductible">Deductible Plan</a>
+  </div>
+  <a href="/services/policy-review" class="nav__mobile-link">Policy Review</a>
+  <a href="/blog" class="nav__mobile-link">Blog</a>
+  <a href="/contact" class="nav__mobile-link">Contact</a>
+  <div style="margin-top:1rem;">
+    <a href="/contact" class="btn btn--teal" style="width:100%;justify-content:center;">Get a Free Quote</a>
+  </div>
+</div>

@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Talk to a FINNO. Advisor — Free Consultation | FINNO."
+  description="Contact FINNO. for a free, no-obligation medical insurance consultation. No hard selling, no jargon. WhatsApp 011-5404 7463 or fill in the form."
+>
+  <!-- Hero -->
+  <section class="hero hero--center">
+    <div class="container">
+      <div class="hero__inner fade-up" style="max-width:640px;margin-inline:auto;">
+        <p class="overline hero__overline">Free Consultation</p>
+        <h1 class="display hero__title">Talk to a FINNO. Advisor</h1>
+        <p class="hero__sub">
+          No hard selling. No jargon. Just honest advice about the medical insurance
+          that is right for you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + Form -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;">
+        <!-- Left: Contact details -->
+        <div>
+          <p style="color:var(--text-secondary);margin-bottom:2rem;line-height:1.75;">
+            Whether you want to get a new medical card, review an existing policy, or simply
+            have a question about how insurance works — we are here to help. Consultations
+            are free, and there is no obligation to buy.
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:1.25rem;margin-bottom:2rem;">
+            <a href="mailto:andrewyap@finnomalaysia.com" style="display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text-primary);">
+              <div style="width:44px;height:44px;background:rgba(26,78,148,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i data-lucide="mail" style="width:20px;height:20px;color:var(--finno-500);"></i>
+              </div>
+              <div>
+                <div style="font-size:0.8125rem;color:var(--text-secondary);font-weight:500;">Email</div>
+                <div style="font-weight:600;">andrewyap@finnomalaysia.com</div>
+              </div>
+            </a>
+
+            <a href="https://wa.me/601154047463" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text-primary);">
+              <div style="width:44px;height:44px;background:rgba(0,168,143,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i data-lucide="message-circle" style="width:20px;height:20px;color:var(--teal-500);"></i>
+              </div>
+              <div>
+                <div style="font-size:0.8125rem;color:var(--text-secondary);font-weight:500;">WhatsApp</div>
+                <div style="font-weight:600;">011-5404 7463</div>
+              </div>
+            </a>
+
+            <a href="https://www.facebook.com/finnomalaysia" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:1rem;text-decoration:none;color:var(--text-primary);">
+              <div style="width:44px;height:44px;background:rgba(26,78,148,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i data-lucide="facebook" style="width:20px;height:20px;color:var(--finno-500);"></i>
+              </div>
+              <div>
+                <div style="font-size:0.8125rem;color:var(--text-secondary);font-weight:500;">Facebook</div>
+                <div style="font-weight:600;">facebook.com/finnomalaysia</div>
+              </div>
+            </a>
+
+            <div style="display:flex;align-items:center;gap:1rem;">
+              <div style="width:44px;height:44px;background:rgba(26,78,148,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <i data-lucide="globe" style="width:20px;height:20px;color:var(--finno-500);"></i>
+              </div>
+              <div>
+                <div style="font-size:0.8125rem;color:var(--text-secondary);font-weight:500;">Website</div>
+                <div style="font-weight:600;">www.finnomalaysia.com</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reassurance -->
+          <div style="background:var(--surface-subtle);border-radius:var(--radius-card);padding:1.5rem;">
+            <div style="font-weight:700;margin-bottom:1rem;">Why book with FINNO.?</div>
+            <ul class="feature-list">
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i><span>Free consultation — no obligation</span></li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i><span>15-day refund policy on new plans</span></li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i><span>Authorised Allianz agent — code KL22692</span></li>
+              <li><i data-lucide="check" style="width:16px;height:16px;"></i><span>Your information is kept confidential</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div>
+          <div class="lead-form-card">
+            <div class="lead-form-card__title">Book My Free Consultation</div>
+            <div class="lead-form-card__sub">Tell us a little about yourself and what you need help with.</div>
+
+            <form id="contact-form" class="finno-lead-form" novalidate
+              data-webhook={import.meta.env.PUBLIC_FORM_WEBHOOK_URL ?? ''}
+              data-redirect={import.meta.env.PUBLIC_REDIRECT_URL ?? '/thank-you'}
+            >
+              <div class="form-grid">
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="contact-name">Full Name *</label>
+                  <input id="contact-name" class="form-input" name="full_name" type="text" required autocomplete="name" placeholder="e.g. Ahmad bin Ali" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-mobile">Mobile Number *</label>
+                  <input id="contact-mobile" class="form-input" name="mobile" type="tel" required autocomplete="tel" placeholder="012-345 6789" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-email">Email</label>
+                  <input id="contact-email" class="form-input" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-dob">Date of Birth</label>
+                  <input id="contact-dob" class="form-input" name="date_of_birth" type="date" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="contact-gender">Gender</label>
+                  <select id="contact-gender" class="form-select" name="gender">
+                    <option value="">Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="contact-smoking">Smoking Status</label>
+                  <select id="contact-smoking" class="form-select" name="smoking_status">
+                    <option value="">Select</option>
+                    <option value="non_smoker">Non-smoker</option>
+                    <option value="smoker">Smoker</option>
+                  </select>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="contact-intent">What Can We Help You With?</label>
+                  <select id="contact-intent" class="form-select" name="intent">
+                    <option value="contact-new-card">New Medical Card</option>
+                    <option value="contact-policy-review">Policy Review</option>
+                    <option value="contact-general">General Enquiry</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Source is set dynamically by JS based on intent; product is always medical -->
+              <input type="hidden" name="source"  value="contact-new-card" id="contact-source" />
+              <input type="hidden" name="product" value="medical" />
+
+              <!-- Honeypot -->
+              <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="honeypot" aria-hidden="true" />
+
+              <div style="margin-top:1.25rem;">
+                <button type="submit" class="btn btn--teal" style="width:100%;justify-content:center;">
+                  Book My Free Consultation
+                </button>
+              </div>
+              <p class="form-error" id="contact-error" hidden></p>
+            </form>
+
+            <div class="lead-form-reassurance">
+              <span><i data-lucide="shield-check" style="width:14px;height:14px;color:var(--teal-500);"></i> Free — no obligation, no hard selling</span>
+              <span><i data-lucide="lock" style="width:14px;height:14px;color:var(--teal-500);"></i> Your information is kept confidential</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Sync intent dropdown -> source hidden field
+  const intentSel = document.getElementById('contact-intent') as HTMLSelectElement | null;
+  const sourceFld = document.getElementById('contact-source') as HTMLInputElement | null;
+  if (intentSel && sourceFld) {
+    intentSel.addEventListener('change', () => {
+      sourceFld.value = intentSel.value;
+    });
+  }
+</script>

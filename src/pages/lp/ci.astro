@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<BaseLayout
+  title="Critical Illness Insurance Malaysia — Free Quote | FINNO."
+  description="Protect your income if you are diagnosed with a critical illness. Get a free critical illness insurance quote from FINNO., authorised Allianz Malaysia agent."
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero__inner fade-up">
+          <p class="overline hero__overline">Critical Illness Cover · Malaysia</p>
+          <h1 class="display hero__title">Protect Your Income if You Cannot Work</h1>
+          <p class="hero__sub">
+            A critical illness diagnosis can mean months or years away from work.
+            CI cover pays a lump sum directly to you — so you can focus on
+            recovery, not bills.
+          </p>
+          <ul class="feature-list" style="margin-bottom:1.75rem;">
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Lump sum paid directly to you on diagnosis</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Covers 36+ critical conditions</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Use the payout for any purpose</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Allianz Malaysia — trusted insurer</span></li>
+          </ul>
+        </div>
+        <div class="fade-up fade-up--delay-2">
+          <LeadForm
+            source="ci-lp"
+            product="critical_illness"
+            ctaText="Get My CI Quote"
+            title="Get My Free CI Quote"
+            subtitle="Our advisor will be in touch within 24 hours."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">Talk to a FINNO. Advisor Today</h2>
+      <p>Free consultation. Honest advice. No pressure.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Book a Free Consultation</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

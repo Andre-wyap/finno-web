@@ -1,0 +1,322 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+
+// Unique categories, in a stable order
+const categories = [...new Set(posts.map((p) => p.data.category))].sort();
+
+// Top tags across all posts → keyword suggestions
+const tagCounts: Record<string, number> = {};
+posts.forEach((p) => (p.data.tags ?? []).forEach((t) => {
+  tagCounts[t] = (tagCounts[t] ?? 0) + 1;
+}));
+const suggestions = Object.entries(tagCounts)
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 8)
+  .map(([tag]) => tag);
+
+// Build a lowercase search string from title + description + category + tags + body
+function buildSearchText(post: (typeof posts)[number]): string {
+  const body = (post.body ?? '')
+    .replace(/```[\s\S]*?```/g, ' ')        // code fences
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')   // images
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // links → keep link text
+    .replace(/[#>*_`~|>-]+/g, ' ')           // markdown symbols
+    .replace(/\s+/g, ' ');
+  return [
+    post.data.title,
+    post.data.description,
+    post.data.category,
+    ...(post.data.tags ?? []),
+    body,
+  ]
+    .join(' ')
+    .toLowerCase();
+}
+---
+
+<BaseLayout
+  title="Insurance Blog — Practical Guides for Malaysians | FINNO."
+  description="Clear, Malaysia-specific guides on medical insurance. Medical cards, premium increases, cashless admission, co-payment, deductibles — explained simply by FINNO."
+>
+  <!-- Hero -->
+  <section class="hero hero--center">
+    <div class="container">
+      <div class="hero__inner fade-up" style="max-width:640px;margin-inline:auto;">
+        <p class="overline hero__overline">FINNO. Blog</p>
+        <h1 class="display hero__title">Insurance Explained — Clearly.</h1>
+        <p class="hero__sub">
+          Practical guides, real-world insights, and honest answers to the questions
+          Malaysians ask most about medical insurance.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro copy -->
+  <section class="section">
+    <div class="container">
+      <p style="max-width:760px;margin-inline:auto;text-align:center;color:var(--text-secondary);font-size:1.0625rem;line-height:1.75;margin-bottom:2.5rem;">
+        The insurance world is full of jargon, fine print, and conflicting advice. Our blog cuts
+        through it. Whether you are buying your first medical card, reviewing an old plan, or
+        trying to understand why your premium went up again — you will find straightforward,
+        Malaysia-specific answers here.
+      </p>
+
+      <!-- Search + filter controls -->
+      <div class="blog-controls" style="max-width:760px;margin-inline:auto;margin-bottom:2rem;">
+        <div class="blog-search">
+          <i data-lucide="search" style="width:18px;height:18px;"></i>
+          <input
+            type="search"
+            id="blog-search-input"
+            class="blog-search__input"
+            placeholder="Search articles by title or content…"
+            autocomplete="off"
+            aria-label="Search articles"
+          />
+        </div>
+
+        {suggestions.length > 0 && (
+          <div class="blog-suggestions" aria-label="Suggested keywords">
+            <span class="blog-suggestions__label">Try:</span>
+            {suggestions.map((tag) => (
+              <button type="button" class="blog-suggestion" data-suggestion={tag}>{tag}</button>
+            ))}
+          </div>
+        )}
+
+        <div class="blog-filters" role="group" aria-label="Filter by category">
+          <button type="button" class="blog-filter is-active" data-cat="all">All</button>
+          {categories.map((cat) => (
+            <button type="button" class="blog-filter" data-cat={cat}>{cat}</button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Blog grid -->
+      <div class="grid-3" id="blog-grid">
+        {posts.map((post) => (
+          <a
+            href={`/blog/${post.slug}`}
+            class="card blog-card"
+            style="text-decoration:none;"
+            data-blog-card
+            data-category={post.data.category}
+            data-search={buildSearchText(post)}
+          >
+            <span class="blog-card__category">{post.data.category}</span>
+            <div class="blog-card__meta">
+              {new Date(post.data.date).toLocaleDateString('en-MY', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </div>
+            <div class="blog-card__title">{post.data.title}</div>
+            <p class="blog-card__excerpt">{post.data.description}</p>
+            <span class="blog-card__read-more">
+              Read article <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <!-- No results -->
+      <p id="blog-no-results" class="blog-no-results is-hidden">
+        No articles match your search. Try a different keyword or clear the filters.
+      </p>
+
+      <!-- Show more -->
+      <div style="text-align:center;margin-top:2.5rem;">
+        <button type="button" id="blog-show-more" class="btn btn--outline is-hidden">
+          Show more articles
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">Have a Question We Have Not Covered?</h2>
+      <p>Get in touch — our advisors are happy to help.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Contact Us</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-search {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-btn);
+    background: var(--surface-base);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .blog-search:focus-within {
+    border-color: var(--finno-500);
+    box-shadow: 0 0 0 3px rgba(26, 78, 148, 0.12);
+  }
+  .blog-search i { color: var(--text-secondary); flex-shrink: 0; }
+  .blog-search__input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 0.875rem 0;
+    font: inherit;
+    font-size: 1rem;
+    background: transparent;
+    color: var(--text-primary);
+  }
+
+  .blog-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .blog-suggestions__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .blog-suggestion {
+    border: 1px solid var(--border);
+    background: var(--surface-base);
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 0.3125rem 0.75rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .blog-suggestion:hover {
+    border-color: var(--teal-500);
+    color: var(--teal-500);
+  }
+
+  .blog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+  .blog-filter {
+    border: 1px solid var(--border);
+    background: var(--surface-base);
+    color: var(--text-secondary);
+    border-radius: 999px;
+    padding: 0.4375rem 0.9375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .blog-filter:hover {
+    border-color: var(--finno-500);
+    color: var(--finno-500);
+  }
+  .blog-filter.is-active {
+    background: var(--finno-500);
+    border-color: var(--finno-500);
+    color: #fff;
+  }
+
+  .blog-no-results {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-top: 2rem;
+  }
+
+  .is-hidden { display: none !important; }
+</style>
+
+<script>
+  const INITIAL = 10;
+  const STEP = 5;
+
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-blog-card]'));
+  const searchInput = document.getElementById('blog-search-input') as HTMLInputElement | null;
+  const filterButtons = Array.from(document.querySelectorAll<HTMLElement>('.blog-filter'));
+  const suggestionButtons = Array.from(document.querySelectorAll<HTMLElement>('.blog-suggestion'));
+  const showMoreBtn = document.getElementById('blog-show-more');
+  const noResults = document.getElementById('blog-no-results');
+
+  let activeCategory = 'all';
+  let query = '';
+  let visible = INITIAL;
+
+  function isMatch(card: HTMLElement): boolean {
+    const catOk = activeCategory === 'all' || card.dataset.category === activeCategory;
+    const qOk = !query || (card.dataset.search ?? '').includes(query);
+    return catOk && qOk;
+  }
+
+  function render() {
+    let matched = 0;
+    let shown = 0;
+    for (const card of cards) {
+      if (isMatch(card)) {
+        matched++;
+        if (shown < visible) {
+          card.classList.remove('is-hidden');
+          shown++;
+        } else {
+          card.classList.add('is-hidden');
+        }
+      } else {
+        card.classList.add('is-hidden');
+      }
+    }
+    showMoreBtn?.classList.toggle('is-hidden', matched <= visible);
+    noResults?.classList.toggle('is-hidden', matched !== 0);
+  }
+
+  function reset() {
+    visible = INITIAL;
+    render();
+  }
+
+  searchInput?.addEventListener('input', () => {
+    query = searchInput.value.trim().toLowerCase();
+    reset();
+  });
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.dataset.cat ?? 'all';
+      filterButtons.forEach((b) => b.classList.toggle('is-active', b === btn));
+      reset();
+    });
+  });
+
+  suggestionButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!searchInput) return;
+      searchInput.value = btn.dataset.suggestion ?? '';
+      query = searchInput.value.trim().toLowerCase();
+      reset();
+      searchInput.focus();
+    });
+  });
+
+  showMoreBtn?.addEventListener('click', () => {
+    visible += STEP;
+    render();
+  });
+
+  render();
+</script>
+</content>
+</invoke>

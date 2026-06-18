@@ -1,0 +1,206 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<BaseLayout
+  title="Medical Card with Deductible — Save Up to 60% on Premiums | FINNO."
+  description="Pay a fixed amount only when hospitalised and save up to 60% on your monthly premiums. RM 5k, RM 10k, RM 30k deductible plans. Free quote from FINNO. Malaysia."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero__inner fade-up">
+          <p class="overline hero__overline">Deductible Plan</p>
+          <h1 class="display hero__title">Save Up to 60% on Your Premiums</h1>
+          <p class="hero__sub">
+            Pay a fixed amount only when you are hospitalised. Stay healthy, keep more of your
+            money. A smarter plan for those who want real protection without overpaying month
+            after month.
+          </p>
+          <div class="hero__actions">
+            <a href="/contact" class="btn btn--teal btn--lg">Get My Quote</a>
+            <a href="/services/medical-card" class="btn btn--outline-white">Back to Medical Card</a>
+          </div>
+        </div>
+        <div class="fade-up fade-up--delay-2">
+          <LeadForm
+            source="medical-lp"
+            product="medical"
+            ctaText="Get My Quote"
+            title="Find Out How Much You Save"
+            subtitle="Free, no-obligation quote from a FINNO. advisor."
+            compact={true}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Is a Deductible? -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+        <div>
+          <p class="overline" style="margin-bottom:0.75rem;">What Is a Deductible?</p>
+          <h2 class="h2" style="margin-bottom:1.25rem;">Pay a Fixed Amount, Then Your Insurance Handles the Rest</h2>
+          <p style="color:var(--text-secondary);margin-bottom:1rem;">
+            A deductible is a fixed amount you agree to pay out-of-pocket per hospitalisation
+            before your insurance kicks in. In return, your monthly premium drops significantly —
+            by as much as <strong>60%</strong> compared to a standard plan.
+          </p>
+          <p style="color:var(--text-secondary);">
+            For example, if your deductible is RM 5,000 and your hospital bill is RM 40,000,
+            you pay RM 5,000 and your insurer covers the remaining RM 35,000.
+          </p>
+        </div>
+        <div style="background:var(--surface-subtle);border-radius:var(--radius-card);padding:2rem;">
+          <p style="font-weight:700;margin-bottom:1rem;color:var(--text-primary);">Example: RM 40,000 Hospital Bill</p>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <div style="display:flex;justify-content:space-between;padding:0.75rem;background:#fff;border-radius:8px;box-shadow:var(--shadow-card);">
+              <span style="color:var(--text-secondary);">Your deductible</span>
+              <span style="font-weight:700;color:var(--text-primary);">RM 5,000</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:0.75rem;background:var(--teal-500);border-radius:8px;">
+              <span style="color:#fff;">Insurer covers</span>
+              <span style="font-weight:700;color:#fff;">RM 35,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deductible Options -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Deductible Options</p>
+        <h2 class="h2">Choose Your Deductible Level</h2>
+        <p>Higher deductible = lower monthly premium. Pick the level that matches your savings buffer.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size:1.75rem;font-weight:800;color:var(--finno-500);margin-bottom:0.5rem;">RM 5,000</div>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Moderate premium saving. A good starting point for those transitioning from a standard plan.</p>
+        </div>
+        <div class="card" style="border:2px solid var(--teal-500);">
+          <div style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--teal-500);margin-bottom:0.5rem;">Most Popular</div>
+          <div style="font-size:1.75rem;font-weight:800;color:var(--finno-500);margin-bottom:0.5rem;">RM 10,000</div>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Higher premium saving. Ideal if you have some savings set aside as a buffer for medical expenses.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:1.75rem;font-weight:800;color:var(--finno-500);margin-bottom:0.5rem;">RM 30,000</div>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Maximum premium saving (up to 60%). Best for those who are generally healthy and want to significantly reduce ongoing costs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Savings Comparison -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Long-term Savings</p>
+        <h2 class="h2">How Much Can You Save Over 20 Years?</h2>
+      </div>
+      <div style="max-width:800px;margin-inline:auto;overflow-x:auto;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Plan</th>
+              <th>Annual Premium</th>
+              <th>Total Over 20 Years</th>
+              <th>Savings vs Standard</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Standard Plan</strong></td>
+              <td>RM 700</td>
+              <td>RM 168,000</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td><strong>Deductible RM 5k</strong></td>
+              <td>~RM 350</td>
+              <td>~RM 84,000</td>
+              <td style="color:var(--teal-500);font-weight:700;">~RM 84,000</td>
+            </tr>
+            <tr>
+              <td><strong>Deductible RM 10k</strong></td>
+              <td>~RM 270</td>
+              <td>~RM 64,800</td>
+              <td style="color:var(--teal-500);font-weight:700;">~RM 103,200</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size:0.8125rem;color:var(--text-secondary);margin-top:0.75rem;">Annual limit on deductible plans: RM 2,000,000. Lifetime limit: Unlimited. Figures are illustrative.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Is This Best For? -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Who Is This For?</p>
+        <h2 class="h2">The Deductible Plan Suits You If...</h2>
+      </div>
+      <div style="max-width:640px;margin-inline:auto;">
+        <ul class="feature-list">
+          <li>
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+            <span>You are a retiree managing rising premiums on a fixed income — protect your EPF savings for living expenses, not insurance bills.</span>
+          </li>
+          <li>
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+            <span>You are generally healthy and rarely need hospitalisation, and you want to minimise ongoing costs.</span>
+          </li>
+          <li>
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+            <span>You have company insurance that covers smaller hospital bills — use a high-deductible personal plan as a top-up for major events.</span>
+          </li>
+          <li>
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+            <span>You want maximum annual and lifetime coverage at a sustainable long-term cost.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Study -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:760px;margin-inline:auto;">
+        <p class="overline" style="margin-bottom:0.75rem;">Real Case Study</p>
+        <h2 class="h2" style="margin-bottom:1.5rem;">From RM 12,000 to RM 7,000 per Year — Same Protection</h2>
+        <div class="testimonial" style="border-left-color:var(--finno-500);">
+          <p class="testimonial__quote" style="font-style:normal;">
+            A FINNO. client was paying RM 12,000 per year for her existing plan — due to rise to
+            RM 14,000 within three years. Our advisor restructured her coverage around a deductible
+            plan, bringing her annual premium down to <strong>RM 7,000</strong>. She keeps the same
+            high annual limit and lifetime protection, while saving over <strong>RM 100,000 across
+            20 years</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">Curious How Much You Could Save?</h2>
+      <p>Talk to a FINNO. advisor for a free, no-obligation review.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Get My Quote</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

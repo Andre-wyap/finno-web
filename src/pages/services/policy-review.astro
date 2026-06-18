@@ -1,0 +1,167 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<BaseLayout
+  title="Free Policy Review — Is Your Insurance Still Working for You? | FINNO."
+  description="Get a free insurance policy review from FINNO. We check premium sustainability, coverage gaps, plan structure, and rider suitability. No obligation. Allianz Malaysia."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero__inner fade-up">
+          <p class="overline hero__overline">Policy Review</p>
+          <h1 class="display hero__title">Is Your Insurance Still Working for You?</h1>
+          <p class="hero__sub">
+            Bought a policy years ago and never looked at it since? You could be overpaying,
+            under-covered, or missing out on smarter options. Let us take a look — for free.
+          </p>
+          <div class="hero__actions">
+            <a href="/contact" class="btn btn--teal btn--lg">Book a Free Policy Review</a>
+            <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+            </a>
+          </div>
+        </div>
+        <div class="fade-up fade-up--delay-2">
+          <LeadForm
+            source="contact-policy-review"
+            product="medical"
+            ctaText="Book My Free Review"
+            title="Book a Free Policy Review"
+            subtitle="A review takes less than 30 minutes and costs nothing."
+            compact={true}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Review? -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:760px;margin-inline:auto;">
+        <p class="overline" style="margin-bottom:0.75rem;">Why Review Your Policy?</p>
+        <h2 class="h2" style="margin-bottom:1.25rem;">Insurance Is Not a Set-and-Forget Product</h2>
+        <p style="color:var(--text-secondary);margin-bottom:1rem;">
+          Your life changes — your income, your health, your family situation, your retirement
+          plans — and your coverage should keep up. At the same time, the insurance market
+          evolves. Newer plans often offer better coverage at a lower cost than what was
+          available five or ten years ago.
+        </p>
+        <p style="color:var(--text-secondary);">
+          A policy review is our most requested service, and it is easy to see why: most clients
+          who come to us discover they are either paying too much, covered for the wrong things,
+          or both.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Review -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">What We Review</p>
+        <h2 class="h2">Five Areas We Check in Every Review</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card__icon"><i data-lucide="trending-up" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Premium Sustainability</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Is your premium affordable today and in 10 to 20 years? Many plans have scheduled increases clients are unaware of until the renewal notice arrives.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="shield" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Coverage Adequacy</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Does your annual limit still make sense given today's healthcare costs? A RM 150,000 limit purchased a decade ago may fall well short for serious conditions today.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="layers" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Plan Structure</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Are you on a co-payment, deductible, or standard plan? Is that still the most cost-effective option given where you are in life?</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="git-merge" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Overlap &amp; Gaps</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Do you have company insurance? We identify where your corporate benefits and personal policy overlap and fill in any gaps, so you are not doubling up unnecessarily.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="plus-circle" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Rider Suitability</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Are your add-ons still relevant? Life insurance riders, critical illness coverage, and hospital income benefits may need adjusting as your circumstances change.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon card__icon--teal"><i data-lucide="message-square" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">No-pressure Findings</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">We present findings clearly — no jargon, no pressure. If your current plan is right for you, we will say so. The decision is always yours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Happens After -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:760px;margin-inline:auto;">
+        <p class="overline" style="margin-bottom:0.75rem;">After the Review</p>
+        <h2 class="h2" style="margin-bottom:1.25rem;">Clear Findings. No Pressure. Your Choice.</h2>
+        <p style="color:var(--text-secondary);">
+          We present our findings clearly — no jargon, no pressure. If your current plan is
+          right for you, we will say so. If we see a smarter option, we will walk you through it
+          with full transparency on costs, benefits, and trade-offs. The decision is always yours.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Real Results</p>
+        <h2 class="h2">What Our Reviews Have Achieved</h2>
+      </div>
+      <div class="grid-2" style="max-width:880px;margin-inline:auto;">
+        <div class="testimonial" style="border-left-color:var(--finno-500);">
+          <p class="testimonial__quote" style="font-style:normal;">
+            A client was paying <strong>RM 800/month</strong> for a bundle of policies. After our
+            review, we restructured her coverage to focus on what mattered most — medical protection.
+            Her new monthly premium: <strong>RM 337</strong>. Same core protection,
+            significantly less waste.
+          </p>
+          <div class="testimonial__author" style="margin-top:0.75rem;">
+            <span style="color:var(--teal-500);font-size:1.125rem;font-weight:800;">RM 463/month saved</span>
+          </div>
+        </div>
+        <div class="testimonial" style="border-left-color:var(--finno-500);">
+          <p class="testimonial__quote" style="font-style:normal;">
+            A retiree was paying <strong>RM 12,000/year</strong> for his medical plan, with premiums
+            scheduled to rise to RM 14,000 within three years. We restructured his plan around a
+            deductible strategy, bringing his annual premium down to <strong>RM 7,000</strong> —
+            preserving his EPF savings for living expenses instead.
+          </p>
+          <div class="testimonial__author" style="margin-top:0.75rem;">
+            <span style="color:var(--teal-500);font-size:1.125rem;font-weight:800;">RM 5,000/year saved</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">A Review Takes Less Than 30 Minutes</h2>
+      <p>And it costs nothing. Book your free policy review with a FINNO. advisor today.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Book a Free Policy Review</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

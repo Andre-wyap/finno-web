@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<BaseLayout
+  title="Medical Card with Co-payment — Lower Premiums + NCD | FINNO."
+  description="Pay 15% or 5% of your hospital bill and enjoy lower monthly premiums plus a No Claim Discount. Allianz medical card co-payment plans explained by FINNO. Malaysia."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero__inner fade-up">
+          <p class="overline hero__overline">Co-payment Plan</p>
+          <h1 class="display hero__title">Lower Premiums, Shared Responsibility</h1>
+          <p class="hero__sub">
+            Pay a small percentage of your medical bill and enjoy significantly reduced monthly
+            premiums — plus a No Claim Discount when you stay claims-free.
+          </p>
+          <div class="hero__actions">
+            <a href="/contact" class="btn btn--teal btn--lg">Check My Price</a>
+            <a href="/services/medical-card" class="btn btn--outline-white">Back to Medical Card</a>
+          </div>
+        </div>
+        <div class="fade-up fade-up--delay-2">
+          <LeadForm
+            source="medical-lp"
+            product="medical"
+            ctaText="Check My Price"
+            title="Get a Personalised Quote"
+            subtitle="Find out how much you save with co-payment."
+            compact={true}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Is Co-payment? -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:760px;margin-inline:auto;">
+        <p class="overline" style="margin-bottom:0.75rem;">What Is Co-payment?</p>
+        <h2 class="h2" style="margin-bottom:1.25rem;">You Pay a Small Share — the Insurer Covers the Rest</h2>
+        <p style="color:var(--text-secondary);margin-bottom:1rem;">
+          Co-payment (or co-pay) means that when you make a medical claim, you and the insurance
+          company share the cost of the bill. Under our Allianz medical card plans, you can choose
+          to co-pay either <strong>15% or 5%</strong> of each hospitalisation bill — the insurer
+          covers the remaining 85% or 95%.
+        </p>
+        <p style="color:var(--text-secondary);">
+          In exchange for taking on this small portion of the bill, your monthly premium is lower.
+          If you make no claims that year, you also earn a <strong>No Claim Discount (NCD)</strong>
+          that reduces your premium at renewal.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">How It Works</p>
+        <h2 class="h2">Step by Step</h2>
+      </div>
+      <div style="max-width:680px;margin-inline:auto;display:flex;flex-direction:column;gap:1.25rem;">
+        {[
+          { step: '1', icon: 'hospital', text: 'You are admitted to a panel hospital and your medical card is used for a cashless admission.' },
+          { step: '2', icon: 'receipt', text: 'At discharge, you pay your co-payment percentage (e.g. 15% of the total bill).' },
+          { step: '3', icon: 'check-circle', text: 'The insurer settles the remaining 85% directly with the hospital.' },
+          { step: '4', icon: 'trending-down', text: 'If you made no claims during the policy year, your NCD is applied at renewal, lowering your next premium.' },
+        ].map(({ step, icon, text }) => (
+          <div style="display:flex;gap:1.25rem;align-items:flex-start;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--finno-500);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">{step}</div>
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;padding-top:0.5rem;">
+              <i data-lucide={icon} style="width:20px;height:20px;color:var(--teal-500);flex-shrink:0;margin-top:2px;"></i>
+              <p style="color:var(--text-secondary);">{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan Comparison -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Plan Comparison</p>
+        <h2 class="h2">Co-payment vs Standard Plan</h2>
+      </div>
+      <div style="max-width:800px;margin-inline:auto;overflow-x:auto;">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Plan Type</th>
+              <th>Monthly Premium</th>
+              <th>NCD</th>
+              <th>Your Payment at Discharge</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Co-payment 15%</strong></td>
+              <td>Lower</td>
+              <td style="color:var(--teal-500);font-weight:600;">Applies</td>
+              <td>15% of the bill</td>
+            </tr>
+            <tr>
+              <td><strong>Co-payment 5%</strong></td>
+              <td>Slightly higher than 15%</td>
+              <td style="color:var(--teal-500);font-weight:600;">Applies</td>
+              <td>5% of the bill</td>
+            </tr>
+            <tr>
+              <td><strong>Standard (no co-pay)</strong></td>
+              <td>Highest</td>
+              <td style="color:var(--text-secondary);">None</td>
+              <td>RM 0 — fully cashless</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Is This Best For? -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Who Is This Best For?</p>
+        <h2 class="h2">The Co-payment Plan Suits You If...</h2>
+      </div>
+      <div style="max-width:640px;margin-inline:auto;">
+        <ul class="feature-list">
+          <li>
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+            <span>You want to keep monthly premiums low and are comfortable paying a small, predictable portion of any medical bill.</span>
+          </li>
+          <li>
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+            <span>You are generally healthy and do not expect to make frequent claims — the NCD rewards claim-free years.</span>
+          </li>
+          <li>
+            <i data-lucide="check" style="width:18px;height:18px;"></i>
+            <span>You want full hospitalisation coverage but are looking to reduce your ongoing insurance commitment.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- See also: Deductible -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:760px;margin-inline:auto;background:var(--surface-subtle);border-radius:var(--radius-card);padding:2rem;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;">
+        <div style="flex:1;min-width:240px;">
+          <p style="font-weight:700;margin-bottom:0.5rem;">Want even lower premiums?</p>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">The deductible plan can reduce your monthly premium by up to 60%. Ideal if you have savings set aside as a buffer.</p>
+        </div>
+        <a href="/services/deductible" class="btn btn--primary">Compare Deductible Plan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">Want to See How Much You Could Save?</h2>
+      <p>Get a personalised quote from a FINNO. advisor.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Check My Price</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

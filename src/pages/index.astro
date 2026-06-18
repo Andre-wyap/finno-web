@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeadForm from '../components/LeadForm.astro';
+---
+
+<BaseLayout
+  title="Top Medical Insurance Agency in Malaysia | FINNO."
+  description="Authorised Allianz Malaysia agent with 23 years of experience. We help Malaysians find the right medical card, process claims fast, and protect what matters most."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero__inner fade-up">
+          <p class="overline hero__overline">Authorised Allianz Malaysia Agent</p>
+          <h1 class="display hero__title">Top Medical Insurance Agency in Malaysia</h1>
+          <p class="hero__sub">
+            From choosing the right plan to processing your claims, we make medical insurance
+            simple, sustainable, and stress-free.
+          </p>
+          <div class="hero__actions">
+            <a href="/contact" class="btn btn--teal btn--lg">Get a Free Consultation</a>
+            <a href="/services/medical-card" class="btn btn--outline-white btn--lg">Explore Plans</a>
+          </div>
+        </div>
+        <div class="fade-up fade-up--delay-2">
+          <LeadForm
+            source="home"
+            product="medical"
+            ctaText="Get a Free Quote"
+            title="Get Your Free Quote"
+            subtitle="Speak with an advisor in 24 hours."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:800px;margin-inline:auto;text-align:center;">
+        <p class="overline" style="margin-bottom:0.75rem;">Who We Are</p>
+        <h2 class="h2" style="margin-bottom:1.25rem;">More Than an Insurance Agency — We Are Your Advocate</h2>
+        <p style="color:var(--text-secondary);font-size:1.0625rem;line-height:1.75;margin-bottom:1rem;">
+          At FINNO., we are more than just an insurance agency — we are your advocate, advisor,
+          and partner in protection. As an authorised agent of Allianz Malaysia, we bring the
+          strength of one of the world's most trusted insurers, backed by over 23 years of
+          hands-on experience in the Malaysian market.
+        </p>
+        <p style="color:var(--text-secondary);font-size:1.0625rem;line-height:1.75;">
+          We specialise in medical insurance — helping individuals, families, and retirees secure
+          the right coverage at the right price, and standing by them when it matters most: at
+          the point of a claim.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What We Offer -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">What We Offer</p>
+        <h2 class="h2">Two Core Services, Handled Expertly</h2>
+      </div>
+      <div class="grid-2" style="max-width:880px;margin-inline:auto;">
+        <a href="/services/medical-card" class="card" style="text-decoration:none;">
+          <div class="card__icon">
+            <i data-lucide="shield" style="width:24px;height:24px;"></i>
+          </div>
+          <h3 class="h3" style="margin-bottom:0.75rem;">Medical Card</h3>
+          <p style="color:var(--text-secondary);margin-bottom:1rem;">
+            Comprehensive hospitalisation coverage with an annual limit of up to RM 3 million.
+            Choose a co-payment or deductible plan to suit your budget and lifestyle.
+          </p>
+          <span class="btn--sm" style="color:var(--finno-500);font-weight:600;display:inline-flex;align-items:center;gap:0.375rem;">
+            Learn more <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </span>
+        </a>
+        <a href="/services/policy-review" class="card" style="text-decoration:none;">
+          <div class="card__icon">
+            <i data-lucide="file-text" style="width:24px;height:24px;"></i>
+          </div>
+          <h3 class="h3" style="margin-bottom:0.75rem;">Policy Review</h3>
+          <p style="color:var(--text-secondary);margin-bottom:1rem;">
+            Already have insurance? Our advisors review your existing plan, identify gaps, and
+            restructure it so you get better protection without overpaying.
+          </p>
+          <span class="btn--sm" style="color:var(--finno-500);font-weight:600;display:inline-flex;align-items:center;gap:0.375rem;">
+            Learn more <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose FINNO? -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Why Choose FINNO.</p>
+        <h2 class="h2">We Stand by You — Especially When Claims Get Complicated</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card__icon card__icon--teal">
+            <i data-lucide="zap" style="width:24px;height:24px;"></i>
+          </div>
+          <h3 class="h3" style="margin-bottom:0.75rem;">We Help You Get Claims Paid Fast</h3>
+          <p style="color:var(--text-secondary);">
+            When you are hospitalised, the last thing you need is paperwork delays.
+            With 23 years of claims experience, our team handles the documentation
+            so you receive your money faster.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card__icon card__icon--teal">
+            <i data-lucide="heart-handshake" style="width:24px;height:24px;"></i>
+          </div>
+          <h3 class="h3" style="margin-bottom:0.75rem;">We Fight for You if a Claim Is Rejected</h3>
+          <p style="color:var(--text-secondary);">
+            If the insurance company says no, we do not stop there. We build your case,
+            gather the evidence, and appeal on your behalf until a fair outcome is reached.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card__icon card__icon--teal">
+            <i data-lucide="message-circle" style="width:24px;height:24px;"></i>
+          </div>
+          <h3 class="h3" style="margin-bottom:0.75rem;">Honest Advice for Pre-existing Conditions</h3>
+          <p style="color:var(--text-secondary);">
+            Already diagnosed with something? We guide you honestly through what is and
+            is not coverable, so there are no surprises when you need your policy most.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Track Record -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="stats-strip">
+        <div class="stat-item">
+          <div class="stat-item__number">100+</div>
+          <div class="stat-item__label">Clients Served</div>
+        </div>
+        <div class="stat-item" style="border-left:1px solid rgba(255,255,255,0.15);padding-left:2rem;">
+          <div class="stat-item__number">RM 50M</div>
+          <div class="stat-item__label">In Hospital Claims Processed</div>
+        </div>
+        <div class="stat-item" style="border-left:1px solid rgba(255,255,255,0.15);padding-left:2rem;">
+          <div class="stat-item__number">23</div>
+          <div class="stat-item__label">Years in the Industry</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Client Testimonials</p>
+        <h2 class="h2">What Our Clients Say</h2>
+      </div>
+      <div class="grid-3">
+        <div class="testimonial">
+          <p class="testimonial__quote">
+            "My premiums kept climbing. Jason from FINNO. explained co-payment and the NCD
+            to me — the savings were real. And the deductible option has not gone up in price
+            at all."
+          </p>
+          <div class="testimonial__author">En Azkram, 40</div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial__quote">
+            "My policy had gone unreviewed for a decade. An agent from FINNO. sat with me,
+            walked me through everything, and helped me restructure it properly. Professional
+            and genuinely helpful."
+          </p>
+          <div class="testimonial__author">Tien, 45</div>
+        </div>
+        <div class="testimonial">
+          <p class="testimonial__quote">
+            "My daughter was in an accident in Japan. My agent told me to keep all the
+            receipts and submit for reimbursement. I had no idea I could claim overseas —
+            I am so glad he told me."
+          </p>
+          <div class="testimonial__author">Samantha, 42</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">Ready to Protect Yourself and Your Family?</h2>
+      <p>Get a free consultation today — no hard selling, just honest advice.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Get a Free Consultation</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,247 @@
+---
+interface Props {
+  source: string;
+  product?: string;
+  ctaText?: string;
+  title?: string;
+  subtitle?: string;
+  compact?: boolean;
+}
+
+const {
+  source,
+  product = 'medical',
+  ctaText = 'Get a Free Quote',
+  title = 'Get a Free Quote',
+  subtitle = 'No hard selling — just honest advice.',
+  compact = false,
+} = Astro.props;
+
+const webhookUrl = import.meta.env.PUBLIC_FORM_WEBHOOK_URL ?? '';
+const redirectUrl = import.meta.env.PUBLIC_REDIRECT_URL ?? '/thank-you';
+---
+
+<div class="lead-form-card">
+  <div class="lead-form-card__title">{title}</div>
+  <div class="lead-form-card__sub">{subtitle}</div>
+
+  <form
+    id={`finno-form-${source}`}
+    class="finno-lead-form"
+    novalidate
+    data-webhook={webhookUrl}
+    data-redirect={redirectUrl}
+  >
+    {!compact && (
+      <div class="form-grid">
+        <div class="form-group form-group--full">
+          <label class="form-label" for={`name-${source}`}>Full Name *</label>
+          <input
+            id={`name-${source}`}
+            class="form-input"
+            name="full_name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="e.g. Ahmad bin Ali"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for={`mobile-${source}`}>Mobile Number *</label>
+          <input
+            id={`mobile-${source}`}
+            class="form-input"
+            name="mobile"
+            type="tel"
+            required
+            autocomplete="tel"
+            placeholder="e.g. 012-345 6789"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for={`email-${source}`}>Email</label>
+          <input
+            id={`email-${source}`}
+            class="form-input"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for={`dob-${source}`}>Date of Birth</label>
+          <input
+            id={`dob-${source}`}
+            class="form-input"
+            name="date_of_birth"
+            type="date"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for={`gender-${source}`}>Gender</label>
+          <select id={`gender-${source}`} class="form-select" name="gender">
+            <option value="">Select</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+          </select>
+        </div>
+
+        <div class="form-group form-group--full">
+          <label class="form-label" for={`smoking-${source}`}>Smoking Status</label>
+          <select id={`smoking-${source}`} class="form-select" name="smoking_status">
+            <option value="">Select</option>
+            <option value="non_smoker">Non-smoker</option>
+            <option value="smoker">Smoker</option>
+          </select>
+        </div>
+      </div>
+    )}
+
+    {compact && (
+      <div style="display:flex;flex-direction:column;gap:0.875rem;">
+        <div class="form-group">
+          <label class="form-label" for={`name-${source}`}>Full Name *</label>
+          <input
+            id={`name-${source}`}
+            class="form-input"
+            name="full_name"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="e.g. Ahmad bin Ali"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for={`mobile-${source}`}>Mobile Number *</label>
+          <input
+            id={`mobile-${source}`}
+            class="form-input"
+            name="mobile"
+            type="tel"
+            required
+            autocomplete="tel"
+            placeholder="e.g. 012-345 6789"
+          />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for={`email-${source}`}>Email</label>
+          <input
+            id={`email-${source}`}
+            class="form-input"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+          />
+        </div>
+      </div>
+    )}
+
+    <!-- Hidden campaign fields -->
+    <input type="hidden" name="source"  value={source} />
+    <input type="hidden" name="product" value={product} />
+
+    <!-- Honeypot: left empty by real users -->
+    <input
+      type="text"
+      name="company_website"
+      tabindex="-1"
+      autocomplete="off"
+      class="honeypot"
+      aria-hidden="true"
+    />
+
+    <div style="margin-top:1.25rem;">
+      <button type="submit" class="btn btn--teal" style="width:100%;justify-content:center;" id={`submit-${source}`}>
+        {ctaText}
+      </button>
+    </div>
+
+    <p class="form-error" id={`error-${source}`} hidden></p>
+  </form>
+
+  <div class="lead-form-reassurance">
+    <span><i data-lucide="shield-check" style="width:14px;height:14px;color:var(--teal-500);"></i> Free consultation — no obligation, no hard selling</span>
+    <span><i data-lucide="rotate-ccw" style="width:14px;height:14px;color:var(--teal-500);"></i> 15-day refund policy on new plans</span>
+    <span><i data-lucide="lock" style="width:14px;height:14px;color:var(--teal-500);"></i> Your information is kept confidential</span>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.finno-lead-form').forEach((form) => {
+    const source = form.dataset.webhook !== undefined ? form : null;
+    if (!source) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const webhookUrl = form.dataset.webhook ?? '';
+      const redirectUrl = form.dataset.redirect ?? '/thank-you';
+      const submitId = form.querySelector('button[type="submit"]')?.id ?? '';
+      const btn = document.getElementById(submitId) as HTMLButtonElement | null;
+      const errorEl = form.querySelector<HTMLParagraphElement>('.form-error');
+
+      if (errorEl) errorEl.hidden = true;
+
+      const fd = new FormData(form);
+
+      // Honeypot check
+      if (fd.get('company_website')) return;
+
+      const full_name = (fd.get('full_name') as string ?? '').trim();
+      const mobile    = (fd.get('mobile')    as string ?? '').trim();
+
+      if (!full_name || !mobile) {
+        if (errorEl) { errorEl.textContent = 'Please enter your name and mobile number.'; errorEl.hidden = false; }
+        return;
+      }
+
+      if (!webhookUrl) {
+        if (errorEl) { errorEl.textContent = 'Form is not configured yet. Please call or WhatsApp us directly.'; errorEl.hidden = false; }
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+
+      const payload: Record<string, unknown> = {
+        full_name,
+        mobile,
+        source: fd.get('source') ?? 'unknown',
+        product_interest: [fd.get('product') ?? 'medical'],
+      };
+
+      const email = (fd.get('email') as string ?? '').trim();
+      if (email)  payload.email = email;
+
+      const dob = fd.get('date_of_birth') as string ?? '';
+      if (dob)    payload.date_of_birth = dob;
+
+      const gender = fd.get('gender') as string ?? '';
+      if (gender) payload.gender = gender;
+
+      const smoking = fd.get('smoking_status') as string ?? '';
+      if (smoking)  payload.smoking_status = smoking;
+
+      try {
+        const res = await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(`${res.status}`);
+        window.location.href = redirectUrl;
+      } catch {
+        if (errorEl) {
+          errorEl.textContent = 'Something went wrong. Please try again or WhatsApp us at 011-5404 7463.';
+          errorEl.hidden = false;
+        }
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<BaseLayout
+  title="Personal Accident Insurance Malaysia — Free Quote | FINNO."
+  description="Get covered for accidents anytime, anywhere. Personal accident insurance pays you a lump sum for accidental death, disability, or medical expenses. Free quote from FINNO."
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero__inner fade-up">
+          <p class="overline hero__overline">Personal Accident · Malaysia</p>
+          <h1 class="display hero__title">Covered for Accidents — Anytime, Anywhere</h1>
+          <p class="hero__sub">
+            Accidents happen without warning. Personal accident insurance pays you
+            a lump sum for accidental death, disability, or medical costs —
+            keeping your finances intact when the unexpected occurs.
+          </p>
+          <ul class="feature-list" style="margin-bottom:1.75rem;">
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">24/7 coverage — work, home, and travel</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Lump sum for accidental death or disability</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Medical reimbursement for accident injuries</span></li>
+            <li><i data-lucide="check" style="width:18px;height:18px;"></i><span style="color:rgba(255,255,255,0.85);">Affordable premiums — starts from RM 20/month</span></li>
+          </ul>
+        </div>
+        <div class="fade-up fade-up--delay-2">
+          <LeadForm
+            source="pa-lp"
+            product="personal_accident"
+            ctaText="Get My PA Quote"
+            title="Get My Free PA Quote"
+            subtitle="Our advisor will contact you within 24 hours."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">Talk to a FINNO. Advisor Today</h2>
+      <p>Free consultation. No hard selling. Honest advice about the right coverage for you.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Book a Free Consultation</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

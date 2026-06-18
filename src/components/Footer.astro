@@ -1,0 +1,63 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <!-- Brand column -->
+      <div>
+        <div class="footer__logo">FINNO.</div>
+        <p class="footer__tagline">
+          Simple, sustainable, and stress-free medical insurance for every Malaysian.
+          Authorised agent of Allianz Malaysia.
+        </p>
+        <div class="footer__contact-item">
+          <i data-lucide="mail" style="width:16px;height:16px;flex-shrink:0;"></i>
+          <a href="mailto:andrewyap@finnomalaysia.com">andrewyap@finnomalaysia.com</a>
+        </div>
+        <div class="footer__contact-item">
+          <i data-lucide="message-circle" style="width:16px;height:16px;flex-shrink:0;"></i>
+          <a href="https://wa.me/601154047463" target="_blank" rel="noopener noreferrer">
+            011-5404 7463 (WhatsApp)
+          </a>
+        </div>
+        <div class="footer__contact-item">
+          <i data-lucide="facebook" style="width:16px;height:16px;flex-shrink:0;"></i>
+          <a href="https://www.facebook.com/finnomalaysia" target="_blank" rel="noopener noreferrer">
+            facebook.com/finnomalaysia
+          </a>
+        </div>
+      </div>
+
+      <!-- Services column -->
+      <div>
+        <div class="footer__heading">Services</div>
+        <ul class="footer__links">
+          <li><a href="/services/medical-card">Medical Card</a></li>
+          <li><a href="/services/co-payment">Co-payment Plan</a></li>
+          <li><a href="/services/deductible">Deductible Plan</a></li>
+          <li><a href="/services/policy-review">Policy Review</a></li>
+        </ul>
+      </div>
+
+      <!-- Company column -->
+      <div>
+        <div class="footer__heading">Company</div>
+        <ul class="footer__links">
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/contact">Contact</a></li>
+          <li><a href="/contact">Free Consultation</a></li>
+        </ul>
+        <div style="margin-top:1.5rem;">
+          <a href="/contact" class="btn btn--teal btn--sm">Get a Free Quote</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>&copy; {year} FINNO. All rights reserved.</span>
+      <span>Authorised agent of Allianz Life Insurance Malaysia Berhad</span>
+    </div>
+  </div>
+</footer>

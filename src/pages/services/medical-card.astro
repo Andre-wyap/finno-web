@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LeadForm from '../../components/LeadForm.astro';
+---
+
+<BaseLayout
+  title="Medical Card Malaysia — Up to RM 3 Million Coverage | FINNO."
+  description="Comprehensive hospitalisation coverage with an annual limit of up to RM 3 million. Flexible co-payment and deductible plans. 100+ panel hospitals. Allianz Malaysia."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero__inner fade-up">
+          <p class="overline hero__overline">Medical Card</p>
+          <h1 class="display hero__title">Protect Yourself from Rising Healthcare Costs</h1>
+          <p class="hero__sub">
+            Comprehensive hospitalisation coverage with an annual limit of up to RM 3 million.
+            Flexible plan structures designed to fit your life and your budget.
+          </p>
+          <div class="hero__actions">
+            <a href="/contact" class="btn btn--teal btn--lg">Get My Quote</a>
+            <a href="#plan-types" class="btn btn--outline-white btn--lg">Compare Plans</a>
+          </div>
+        </div>
+        <div class="fade-up fade-up--delay-2">
+          <LeadForm
+            source="medical-lp"
+            product="medical"
+            ctaText="Get My Quote"
+            title="Get Your Medical Card Quote"
+            subtitle="Free, no-obligation consultation."
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is a Medical Card? -->
+  <section class="section">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;">
+        <div>
+          <p class="overline" style="margin-bottom:0.75rem;">What Is a Medical Card?</p>
+          <h2 class="h2" style="margin-bottom:1.25rem;">Your Financial Shield Against Hospital Bills</h2>
+          <p style="color:var(--text-secondary);margin-bottom:1rem;">
+            A medical card — formally known as medical insurance — protects you from hospitalisation
+            and treatment bills. Instead of paying out-of-pocket for a large hospital bill, your
+            insurance either settles the charges directly with the hospital via a Guarantee Letter,
+            or reimburses you after treatment.
+          </p>
+          <p style="color:var(--text-secondary);">
+            With Malaysia's medical inflation running at <strong>15% annually</strong> — well
+            above the Asia-Pacific average of 10% — a medical card is no longer a luxury.
+            It is a financial necessity.
+          </p>
+        </div>
+        <div class="savings-card">
+          <div style="font-size:1.125rem;font-weight:700;margin-bottom:1.25rem;">Malaysia Medical Inflation</div>
+          <div class="savings-card__row">
+            <span class="savings-card__label">Malaysia inflation rate</span>
+            <span class="savings-card__value savings-card__highlight">15% / year</span>
+          </div>
+          <div class="savings-card__row">
+            <span class="savings-card__label">Asia-Pacific average</span>
+            <span class="savings-card__value">10% / year</span>
+          </div>
+          <div class="savings-card__row">
+            <span class="savings-card__label">Your plan's annual limit</span>
+            <span class="savings-card__value savings-card__highlight">Up to RM 3,000,000</span>
+          </div>
+          <div class="savings-card__row">
+            <span class="savings-card__label">Lifetime limit</span>
+            <span class="savings-card__value">Unlimited</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Does It Cover? -->
+  <section class="section section--subtle">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Coverage</p>
+        <h2 class="h2">What Does a Medical Card Cover?</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card__icon"><i data-lucide="hospital" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Hospitalisation & Surgery</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Room and board, operating theatre, surgeon's fees, anaesthetist, and nursing care.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="scan-line" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Pre-hospitalisation</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Specialist consultations, MRI, CT scans, blood tests, and X-rays before admission.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="activity" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Outpatient Treatments</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Cancer treatment (chemotherapy, radiotherapy), kidney dialysis, and day-care procedures.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="heart-pulse" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Post-hospitalisation</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Physiotherapy and post-surgery consultations within the coverage period.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="ambulance" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Emergency Situations</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Ambulance, emergency surgery, and hospital stays arising from accidents.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon card__icon--teal"><i data-lucide="globe" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.625rem;">Overseas Emergency</h3>
+          <p style="color:var(--text-secondary);font-size:0.9375rem;">Medical expenses incurred abroad can be submitted for reimbursement. Keep your receipts.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Plan Details -->
+  <section class="section">
+    <div class="container">
+      <div style="max-width:720px;margin-inline:auto;">
+        <div class="section-header section-header--center">
+          <p class="overline">Plan Details</p>
+          <h2 class="h2">Key Plan Features at a Glance</h2>
+        </div>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Annual limit</td><td><strong>Up to RM 3,000,000</strong></td></tr>
+            <tr><td>Lifetime limit</td><td><strong>Unlimited</strong></td></tr>
+            <tr><td>Room &amp; Board</td><td>Up to RM 200 per night</td></tr>
+            <tr><td>Panel hospitals</td><td>100+ across Malaysia</td></tr>
+            <tr><td>No Claim Discount (NCD)</td><td>Up to 20% for claims-free years</td></tr>
+            <tr><td>Co-payment options</td><td>15% or 5% of each bill</td></tr>
+            <tr><td>Deductible options</td><td>RM 5,000 / RM 10,000 / RM 30,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan Types -->
+  <section class="section section--subtle" id="plan-types">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Plan Types</p>
+        <h2 class="h2">Choose Your Plan Structure</h2>
+        <p>Two flexible approaches to reduce your monthly premium without sacrificing protection.</p>
+      </div>
+      <div class="grid-2" style="max-width:880px;margin-inline:auto;">
+        <a href="/services/co-payment" class="card" style="text-decoration:none;border:2px solid transparent;transition:border-color 0.2s;">
+          <div class="card__icon card__icon--teal"><i data-lucide="percent" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.75rem;">Co-payment Plan</h3>
+          <p style="color:var(--text-secondary);margin-bottom:1rem;">
+            You share a small percentage (15% or 5%) of each bill. In return, your monthly
+            premium is lower and a No Claim Discount applies when you stay claims-free.
+          </p>
+          <p style="font-size:0.875rem;font-weight:600;color:var(--text-secondary);">Best for: individuals who want affordable premiums with predictable out-of-pocket costs.</p>
+          <div style="margin-top:1.25rem;color:var(--finno-500);font-weight:600;display:inline-flex;align-items:center;gap:0.375rem;font-size:0.9rem;">
+            Learn more <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </div>
+        </a>
+        <a href="/services/deductible" class="card" style="text-decoration:none;">
+          <div class="card__icon card__icon--teal"><i data-lucide="trending-down" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.75rem;">Deductible Plan</h3>
+          <p style="color:var(--text-secondary);margin-bottom:1rem;">
+            You pay a fixed amount per hospitalisation (RM 5,000–RM 30,000) and your insurer
+            covers the rest. Monthly premiums can be lower by up to 60%.
+          </p>
+          <p style="font-size:0.875rem;font-weight:600;color:var(--text-secondary);">Best for: retirees or those with a financial buffer who want to reduce ongoing premium commitment.</p>
+          <div style="margin-top:1.25rem;color:var(--finno-500);font-weight:600;display:inline-flex;align-items:center;gap:0.375rem;font-size:0.9rem;">
+            Learn more <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who Is This For? -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <p class="overline">Who Is This For?</p>
+        <h2 class="h2">A Plan for Every Life Stage</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card__icon"><i data-lucide="briefcase" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.5rem;font-size:1rem;">Young Professionals</h3>
+          <p style="color:var(--text-secondary);font-size:0.9rem;">Affordable, comprehensive coverage as a financial safety net.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="users" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.5rem;font-size:1rem;">Families</h3>
+          <p style="color:var(--text-secondary);font-size:0.9rem;">Safeguard dependants against unexpected medical events.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="globe" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.5rem;font-size:1rem;">Expats</h3>
+          <p style="color:var(--text-secondary);font-size:0.9rem;">Navigate Malaysia's private healthcare system with confidence.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon"><i data-lucide="sun" style="width:24px;height:24px;"></i></div>
+          <h3 class="h3" style="margin-bottom:0.5rem;font-size:1rem;">Retirees</h3>
+          <p style="color:var(--text-secondary);font-size:0.9rem;">Manage rising premiums on a fixed income with a deductible plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner">
+    <div class="container">
+      <h2 class="h2">Not Sure Which Plan Is Right for You?</h2>
+      <p>Speak with a FINNO. advisor. We will walk you through the options honestly — no pressure, no hard selling.</p>
+      <div class="cta-banner__actions">
+        <a href="/contact" class="btn btn--teal btn--lg">Get My Quote</a>
+        <a href="https://wa.me/601154047463" class="btn btn--outline-white btn--lg" target="_blank" rel="noopener noreferrer">
+          <i data-lucide="message-circle" style="width:18px;height:18px;"></i> WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
